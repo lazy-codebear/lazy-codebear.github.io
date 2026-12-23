@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>笨蛋杀手 · 离线多手机试玩沙盒</title>
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .sandbox-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 18px 20px 36px;
+    }
+    .sandbox-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+    .sandbox-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .phones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+    }
+    .phone-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+    }
+    .phone-head {
+      padding: 10px 14px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .phone-frame {
+      width: 100%;
+      height: 620px;
+      border: none;
+      background: var(--bg-deep);
+    }
+  </style>
+</head>
+<body>
+  <div class="sandbox-shell">
+    <header class="sandbox-bar">
+      <div>
+        <h1 style="margin:0; font-family:var(--font-serif); font-size:22px; letter-spacing:0.06em;">笨蛋杀手 · 离线多手机试玩沙盒</h1>
+        <p class="muted" style="margin:2px 0 0;">100% 纯前端运行（适配 GitHub Pages），无需服务器即可同屏体验 5~8 台手机实时发牌、暗杀与投票。</p>
+      </div>
+      <div class="sandbox-controls">
+        <select id="sandbox-count" class="select" style="width:auto; padding:8px 12px; font-size:14px;">
+          <option value="5">5 人局（3平民·1子弹）</option>
+          <option value="6" selected>6 人局（4平民·2子弹）</option>
+          <option value="7">7 人局（5平民·3子弹）</option>
+          <option value="8">8 人局（6平民·4子弹）</option>
+        </select>
+        <button id="btn-spawn-sandbox" class="btn btn-primary btn-compact" type="button">重新创建试玩局</button>
+        <a class="btn btn-secondary btn-compact" href="./index.html">返回主页面</a>
+      </div>
+    </header>
+
+    <div id="phones-grid" class="phones-grid"></div>
+  </div>
+
+  <script>
+    const SAMPLE_NAMES = ['阿强', '小美', '老王', '大壮', '小敏', '阿杰', '玲玲', '老陈'];
+
+    function randomCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let s = '';
+      for (let i = 0; i < 4; i++) s += chars[Math.floor(Math.random() * chars.length)];
+      return s;
+    }
+
+    function spawnSandbox() {
+      const count = Number(document.getElementById('sandbox-count').value) || 6;
+      const code = randomCode();
+      const grid = document.getElementById('phones-grid');
+      const frames = [];
+
+      for (let i = 0; i < count; i++) {
+        const isHost = i === 0;
+        const src = isHost
+          ? `./index.html?sandbox=host&room=${code}&playerId=p0&count=${count}`
+          : `./index.html?sandbox=guest&room=${code}&playerId=p${i}`;
+        frames.push(`
+          <div class="phone-card">
+            <div class="phone-head">
+              <span>手机 #${i + 1} · ${SAMPLE_NAMES[i]}${isHost ? '（房主）' : ''}</span>
+              <span class="room-chip">${code}</span>
+            </div>
+            <iframe class="phone-frame" src="${src}" title="${SAMPLE_NAMES[i]}的手机视角"></iframe>
+          </div>
+        `);
+      }
+
+      grid.innerHTML = frames.join('');
+    }
+
+    document.getElementById('btn-spawn-sandbox').addEventListener('click', spawnSandbox);
+    spawnSandbox();
+  </script>
+</body>
+</html>
