@@ -1,0 +1,20 @@
+{
+  "name": "笨蛋杀手 · 线下聚会推理桌游",
+  "short_name": "笨蛋杀手",
+  "description": "线下聚会社交推理小游戏：支持单机传阅离线游玩与多人手机 P2P 扫码联机。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#151210",
+  "theme_color": "#151210",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
